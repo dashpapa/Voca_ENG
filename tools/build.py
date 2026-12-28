@@ -45,9 +45,12 @@ if '--audio' in sys.argv or redo:
         subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'f32le', '-ar', str(r), '-ac', '1', '-i', '-', '-b:a', '40k', str(AUD / f'g{g//10+1}.mp3')], input=np.concatenate(buf).astype(np.float32).tobytes(), check=True)
         off[g:g+10] = new; json.dump(off, open(AJ, 'w')); print(f'g{g//10+1}.mp3')
 out = [w + ([off[i]] if i < len(off) else []) for i, w in enumerate(rows)]
+# 자주 쓰는 순으로 늘어놓은 단어 번호(0부터). tools/freq.py가 만든 점수를 쓴다.
+FJ = T / f'{LV}_freq.json'; z = json.load(open(FJ)) if FJ.exists() else []
+FREQ = 'const FREQ=' + json.dumps(sorted(range(len(out)), key=lambda i: -z[i]), separators=(',', ':')) + ';\n' if z else ''
 name = lambda l: 'data.js' if l == 'b1' else f'data-{l}.js'
 (R / name(LV)).write_text(f'// tools/build.py가 만든 파일. 직접 고치지 말고 tools/{LV}.txt를 고친다.\n'
     '// [단어, 품사와 뜻, 예문, 번역, 발음기호, 한글 발음, [단어 시작, 끝, 예문 시작, 끝](초)]\n'
-    f'const TOTAL={len(order)};\nconst WORDS=[\n' + ',\n'.join(json.dumps(x, ensure_ascii=False) for x in out) + '\n];\n', encoding='utf-8')
+    f'const TOTAL={len(order)};\nconst WORDS=[\n' + ',\n'.join(json.dumps(x, ensure_ascii=False) for x in out) + '\n];\n' + FREQ, encoding='utf-8')
 print(len(out), '단어,', sum(len(x) == 7 for x in out), '개에 음성 있음')
 (R / 'levels.js').write_text('// tools/build.py가 만든 파일. 데이터가 있는 레벨 목록.\nconst LEVELS=' + json.dumps([l for l in ('b1', 'b2', 'c1') if (R / name(l)).exists()]) + ';\n', encoding='utf-8')
