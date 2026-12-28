@@ -1,9 +1,13 @@
-"""B1 단어 순서. 시드를 고정했으므로 결과가 항상 같다. 시드와 정렬을 바꾸면 외운 기록이 어긋난다.
-사용: python3 tools/order.py 300 400   -> 301~400번 단어와 품사 출력"""
+"""레벨별 단어 순서. 시드를 고정했으므로 결과가 항상 같다. 시드와 정렬을 바꾸면 외운 기록이 어긋난다.
+사용: python3 tools/order.py b1 300 400   -> B1 301~400번 단어와 품사 출력"""
 import csv, random, sys, pathlib
 S = pathlib.Path(__file__).parent / 'source'
 L = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
-def words():
+# 원자료의 오타와 품사 오류. 순서를 정한 뒤에 고치므로 번호는 그대로다.
+SPELL = {'chauffer': 'chauffeur', 'unscathing': 'unscathed'}
+POS = {'enviable': ['adjective'], 'automatic': ['adjective'], 'chauffeur': ['noun', 'verb']}
+def words(level='b1'):
+    lv = level.upper()
     rows = []
     for f in ('cefrj-vocabulary-profile-1.5', 'octanove-vocabulary-profile-c1c2-1.0'):
         rows += csv.DictReader(open(S / f'{f}.csv', encoding='utf-8-sig'))
@@ -12,8 +16,12 @@ def words():
         h = x['headword'].strip(); low[h] = min(low.get(h, 9), L.index(x['CEFR']))
     for x in rows:
         h = x['headword'].strip()
-        if x['CEFR'] == 'B1' and low[h] == 2: got.setdefault(h, []).append(x['pos'].strip())
-    w = sorted(got.items()); random.Random(2027).shuffle(w); return w
+        if x['CEFR'] == lv and low[h] == L.index(lv): got.setdefault(h, []).append(x['pos'].strip())
+    w = sorted(got.items()); random.Random(2027).shuffle(w)
+    out = []
+    for h, p in w:
+        h = SPELL.get(h, h); p = POS.get(h) or [x for x in dict.fromkeys(p) if x]; out.append((h, p))
+    return out
 if __name__ == '__main__':
-    a, b = map(int, sys.argv[1:3])
-    for i, (w, p) in enumerate(words()[a:b], a + 1): print(i, w, ','.join(p), sep='\t')
+    a, b = map(int, sys.argv[2:4])
+    for i, (w, p) in enumerate(words(sys.argv[1])[a:b], a + 1): print(i, w, ','.join(p), sep='\t')
