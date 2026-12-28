@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>B1 단어장</title>
+<meta name="claude:search" content="한국어 사용자를 위한 B1 영어 단어장. 100개씩 묶은 단어표에서 영어나 뜻을 빨간 시트로 가리고 스스로 시험하며, 발음기호와 한글 발음, 음성, 예문이 있는 단어 카드로 간격 반복 학습을 한다. 외운 단어와 진도를 저장하는 플래시카드 앱.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17181b);--ink:light-dark(#16181d,#eceef1);--mut:light-dark(#5b616c,#a5abb6);--ln:light-dark(#d5d8de,#373b43);--red:light-dark(#d9263a,#e0485a);--sheet:light-dark(#ef5767,#a93142);--soft:light-dark(#fdecee,#3a2025);--vb:#1d5c4a;--ad:light-dark(#d9dbe0,#454a54)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--ln);border-radius:6px;min-height:44px;padding:8px 14px;cursor:pointer}button:disabled{opacity:.4;cursor:default}
+button.p{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.w{max-width:1120px;margin:auto;padding:0 16px}header{border-bottom:2px solid var(--ink)}header .w{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding-top:10px}h1{font-size:22px;margin:0}
+nav{display:flex;gap:4px}nav button{border:0;border-radius:0;border-bottom:4px solid transparent}nav [aria-current]{border-color:var(--red);font-weight:700}#st{margin-left:auto}
+.mut{color:var(--mut);font-size:14px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.bar{padding:14px 0}
+.seg button{border-radius:0;margin-left:-1px}.seg button:first-child{border-radius:6px 0 0 6px}.seg button:last-child{border-radius:0 6px 6px 0}.seg{display:flex;padding-left:1px}[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+#sheet{border-top:1px solid var(--ink)}.r{display:grid;grid-template-columns:34px 44px minmax(0,5fr) minmax(0,7fr);align-items:stretch;border-bottom:1px solid var(--ln);min-height:44px}
+.r>*{border:0;border-radius:0;padding:5px 6px;text-align:left;display:flex;align-items:center;flex-wrap:wrap}.n{color:var(--mut);font-size:13px}.en{font-weight:700;font-size:17px}.mean{font-size:15px;gap:2px 10px}
+.ck{justify-content:center}.ck::before{content:"";width:18px;height:18px;border:2px solid var(--mut);border-radius:4px}.ck[aria-pressed=true]{background:none}.ck[aria-pressed=true]::before{background:var(--red);border-color:var(--red);clip-path:none;content:"✓";color:#fff;font:700 14px/14px sans-serif;text-align:center}
+.cv{background:var(--sheet)!important;border-bottom:1px solid var(--bg)!important}.cv>*{visibility:hidden}
+em{font:700 11px/16px inherit;font-style:normal;font-size:11px;line-height:16px;width:18px;text-align:center;border:1px solid var(--mut);border-radius:3px;display:inline-block;margin-right:4px;flex:none}.t동{background:var(--vb);border-color:var(--vb);color:#fff}.t형{background:var(--ad)}.t부{border-style:dashed}
+@media(min-width:900px){#sheet{display:grid;grid-template-rows:repeat(50,auto);grid-auto-flow:column;grid-template-columns:1fr 1fr;column-gap:32px}}
+.card{max-width:680px;margin:20px auto;border:1px solid var(--ln);border-top:10px solid var(--red);border-radius:8px;padding:24px;min-height:340px;display:flex;flex-direction:column}
+.hw{font-size:clamp(34px,8vw,54px);line-height:1.1;font-weight:700;margin:0 0 8px}.pn{font-size:18px;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:2px 14px}.pn span:first-child{font-family:"Segoe UI","Lucida Sans Unicode","Noto Sans","DejaVu Sans",sans-serif;color:var(--mut)}.card .mean{font-size:20px;font-weight:600;margin:22px 0 14px;display:flex;flex-wrap:wrap}.ex{font-size:20px;margin:0 0 4px}.ex b{background:var(--soft)}.card .row:last-child{margin-top:auto;padding-top:16px}
+.act{max-width:680px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.act small{display:block;font-weight:400}.mid{max-width:680px;margin:auto}
+.big{font-size:54px;font-weight:700;line-height:1;margin:24px 0 4px}.track{height:14px;background:var(--ad);border-radius:3px;overflow:hidden;flex:1}.track i{display:block;height:100%;background:var(--red)}.pr{display:flex;gap:12px;align-items:center;margin:12px 0}.pr span:first-child{width:90px}.pr span:last-child{width:70px;text-align:right}
+footer{margin:32px 0;padding-top:12px;border-top:1px solid var(--ln)}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div class="w"><h1>B1 단어장</h1><nav><button data-v="sheet">단어표</button><button data-v="card">카드</button><button data-v="prog">진도</button></nav><span id="st" class="mut" role="status">기록을 불러오는 중</span></div></header>
+<main class="w"><div id="app"></div><footer class="mut">레벨 자료: CEFR-J Wordlist 1.5 (Yukio Tono, TUFS). 뜻, 예문, 번역, 한글 발음은 Claude가 작성했습니다. 발음기호는 미국식이며 CMU Pronouncing Dictionary를 바탕으로 했습니다. 음성은 Kokoro 82M(Apache 2.0)으로 만든 합성 음성입니다.</footer></main>
+<script src="data.js"></script><script>
+{
+const $=s=>document.querySelector(s),app=$('#app'),KEY='b1-vocab-v1',PER=20,N=WORDS.length,SHEETS=Math.ceil(N/100);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const tag=m=>m.split('/').map(x=>`<span><em class="t${x[0]}">${x[0]}</em>${esc(x.slice(2))}</span>`).join('');
+const day=(n=0)=>{const d=new Date();d.setHours(12);d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+// 기록: S[단어 번호] = "다음 복습일|간격|쉬움|저장 시각|외움(0/1)|처음 본 날"
+const S={},ok=v=>typeof v==='string'&&/^(\d{4}-\d\d-\d\d)?\|\d+\|[\d.]+\|\d+\|[01]\|(\d{4}-\d\d-\d\d)?$/.test(v);
+const get=i=>{const v=S[i];if(!v)return null;const a=v.split('|');return{due:a[0],ivl:+a[1],ease:+a[2],t:+a[3],k:a[4]==='1',f:a[5]}};
+const known=i=>{const c=get(i);return!!c&&(c.k||c.ivl>=21)};
+function merge(o){let ch=false;for(const[k,v]of Object.entries(o||{})){const i=+k.replace('w','');if(!ok(v)||!(i>=0&&i<TOTAL))continue;if(!S[i]||+v.split('|')[3]>get(i).t){S[i]=v;ch=true}}return ch}
+let local=true;const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(Object.fromEntries(Object.entries(S).map(([i,v])=>['w'+i,v]))));local=true}catch{local=false}};
+try{merge(JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{local=false}
+let db=null,ready=false,timer=0,busy=false;const dirty=new Set(),status=t=>$('#st').textContent=t;
+const chunk=c=>Object.fromEntries(Object.entries(S).filter(([i])=>Math.floor(i/100)===c).map(([i,v])=>['w'+i,v]));
+async function flush(){if(!ready||busy||!dirty.size)return;busy=true;status('저장 중');
+ for(const c of[...dirty]){dirty.delete(c);try{await db.doc('progress/s'+(c+1)).set({c:chunk(c)})}catch{dirty.add(c);busy=false;status('계정에 저장하지 못했습니다. 다시 시도합니다');clearTimeout(timer);timer=setTimeout(flush,15000);return}}
+ busy=false;if(dirty.size)flush();else status('내 계정에 저장됨')}
+function put(i,o){S[i]=[o.due||'',o.ivl,Math.round(o.ease*100)/100,Date.now(),o.k?1:0,o.f||''].join('|');saveLocal();dirty.add(Math.floor(i/100));if(ready){clearTimeout(timer);timer=setTimeout(flush,700)}else if(!db)status(local?'이 기기에 저장됨':'저장할 수 없음')}
+const base=i=>get(i)||{due:'',ivl:0,ease:2.5,k:false,f:''};
+const toggle=i=>{const c=base(i);if(!c.k&&c.ivl>=21)put(i,{...c,ivl:0,due:day()});else put(i,{...c,k:!c.k})};
+let view='sheet',sh=0,test='',queue=[],one=-1,open=false;
+try{sh=Math.min(SHEETS-1,Math.max(0,+localStorage.getItem(KEY+'-sheet')||0))}catch{}
+const NC=navigator.audioSession;try{if(NC)NC.type='playback'}catch{}
+let ac=null,src=null,auto=false;const bufs=new Map();try{auto=localStorage.getItem(KEY+'-auto')==='1'}catch{}
+const ctx=()=>ac||(ac=new(window.AudioContext||window.webkitAudioContext)());
+const load=g=>{if(!bufs.has(g)){if(bufs.size>5)bufs.delete(bufs.keys().next().value);const q=fetch(`a/g${g+1}.mp3`).then(x=>{if(!x.ok)throw 0;return x.arrayBuffer()}).then(b=>ctx().decodeAudioData(b));q.catch(()=>bufs.delete(g));bufs.set(g,q)}return bufs.get(g)};
+let turn=0;async function play(i,k){const my=++turn;window.speechSynthesis?.cancel();try{src?.stop()}catch{}src=null;
+ try{const o=WORDS[i][6];if(!o)throw 0;const c=ctx();c.resume();const b=await load(Math.floor(i/10));if(my!==turn)return;const s=c.createBufferSource();s.buffer=b;s.connect(c.destination);const a=Math.max(0,o[k*2]-.1);s.start(0,a,o[k*2+1]-a+.15);src=s}
+ catch{if(my===turn)say(k?WORDS[i][2]:WORDS[i][0].split(' / ')[0])}}
+function say(t){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)}
+function build(){const t=day(),all=WORDS.map((_,i)=>i),nw=all.filter(i=>get(i)?.f===t).length;queue=[...all.filter(i=>{const c=get(i);return c&&c.due&&c.due<=t&&!c.k}),...all.filter(i=>!get(i)?.due&&!known(i)).slice(0,Math.max(0,PER-nw))];open=false}
+function next(i,g){let{ivl,ease}=base(i);if(!g)return{ivl:0,ease:Math.max(1.3,ease-.2),due:day()};if(g===1)ivl=ivl<1?1:ivl<3?3:Math.round(ivl*ease);else{ivl=ivl<1?4:Math.round(Math.max(ivl+2,ivl*ease*1.3));ease+=.1}ivl=Math.min(365,ivl);return{ivl,ease,due:day(ivl)}}
+function next1(){if(auto&&one<0&&queue.length)play(queue[0],0)}
+function grade(g){const i=queue.shift(),c=base(i);put(i,{...c,...next(i,g),f:c.f||day()});if(!g)queue.splice(Math.min(4,queue.length),0,i);open=false;draw();next1()}
+const cnt=s=>{let n=0;for(let i=s*100;i<Math.min(N,s*100+100);i++)if(known(i))n++;return n};
+function sheet(){const a=sh*100,b=Math.min(N,a+100);
+ app.innerHTML=`<div class="bar row"><div class="seg" role="group" aria-label="단어표 고르기">${Array.from({length:SHEETS},(_,i)=>`<button data-s="${i}" aria-pressed="${i===sh}">${i+1}장</button>`).join('')}</div><button id="tm" class="${test?'':'p'}">${test?'테스트 끝내기':'테스트 모드'}</button>${test?`<div class="seg" role="group" aria-label="가릴 쪽"><button data-h="en" aria-pressed="${test==='en'}">영어 가리기</button><button data-h="ko" aria-pressed="${test==='ko'}">뜻 가리기</button></div><button id="re">다시 가리기</button>`:''}<span class="mut" id="cn"></span></div>
+ <p class="mut" style="margin:0 0 10px">${test?'빨간 칸을 누르면 답이 보입니다. 맞혔으면 왼쪽 네모를 누르세요.':'단어를 누르면 예문 카드가 열립니다. 왼쪽 네모는 외운 단어 표시입니다.'}</p>
+ <div id="sheet">${WORDS.slice(a,b).map((w,j)=>{const i=a+j;return`<div class="r"><span class="n">${i+1}</span><button class="ck" data-k="${i}" aria-pressed="${known(i)}" aria-label="${test==='en'?i+1+'번':esc(w[0])} 외움"></button><button class="en" lang="en" data-c="en" data-i="${i}"><span>${esc(w[0])}</span></button><button class="mean" data-c="ko" data-i="${i}">${tag(w[1])}</button></div>`}).join('')}</div>`;
+ const cn=()=>$('#cn').textContent=`${b-a}개 중 ${cnt(sh)}개 외움`;cn();
+ const cover=()=>app.querySelectorAll('[data-c]').forEach(x=>{const h=test===x.dataset.c;x.classList.toggle('cv',h);h?x.setAttribute('aria-label',(+x.dataset.i+1)+'번 답 보기'):x.removeAttribute('aria-label')});cover();
+ app.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>{sh=+x.dataset.s;try{localStorage.setItem(KEY+'-sheet',sh)}catch{}draw()});
+ $('#tm').onclick=()=>{test=test?'':'ko';draw()};app.querySelectorAll('[data-h]').forEach(x=>x.onclick=()=>{test=x.dataset.h;draw()});if(test)$('#re').onclick=cover;
+ $('#sheet').onclick=e=>{const k=e.target.closest('[data-k]'),c=e.target.closest('[data-c]');if(k){toggle(+k.dataset.k);k.setAttribute('aria-pressed',known(+k.dataset.k));cn()}else if(c){if(!test){one=+c.dataset.i;open=true;view='card';draw();scrollTo(0,0);if(auto)play(one,0)}else if(c.dataset.c===test){c.classList.toggle('cv');c.classList.contains('cv')?c.setAttribute('aria-label',(+c.dataset.i+1)+'번 답 보기'):c.removeAttribute('aria-label')}}}}
+function card(){const i=one>=0?one:queue[0];
+ if(i===undefined){const left=WORDS.some((_,j)=>!get(j)?.due&&!known(j));app.innerHTML=`<div class="mid"><p class="big">오늘 끝</p><p>오늘 볼 카드를 모두 마쳤습니다. 내일 복습할 카드는 ${WORDS.filter((_,j)=>get(j)?.due===day(1)&&!get(j).k).length}개입니다.</p>${left?'<button id="mo" class="p">새 단어 10개 더 보기</button>':''}</div>`;if(left)$('#mo').onclick=()=>{queue=WORDS.map((_,j)=>j).filter(j=>!get(j)?.due&&!known(j)).slice(0,10);draw()};return}
+ const w=WORDS[i],c=get(i),re=new RegExp('\\b('+w[0].toLowerCase().split(' / ').map(x=>x.replace(/[^a-z -]/g,'').slice(0,Math.max(3,x.length-1))).join('|')+')[a-z]*','i'),ex=esc(w[2]).replace(re,m=>`<b>${m}</b>`);
+ app.innerHTML=`<div class="mid row" style="padding-top:14px">${one>=0?'<button id="bk">단어표로</button>':''}<span class="mut">${one>=0?`${i+1}번 · ${Math.floor(i/100)+1}장`:`오늘 남은 카드 ${queue.length}개 · ${c?.due?'복습':'새 단어'}`}</span></div>
+ <article class="card"><p class="hw" lang="en">${esc(w[0])}</p><p class="pn"><span lang="en-fonipa">${w[4]?`[${esc(w[4])}]`:''}</span><span>${esc(w[5])}</span></p>${open?`<div class="mean">${tag(w[1])}</div><p class="ex" lang="en">${ex}</p><p class="mut" style="margin:0;font-size:16px">${esc(w[3])}</p>`:''}<div class="row"><button id="s1">단어 듣기</button>${open?'<button id="s2">예문 듣기</button>':''}<button id="au" aria-pressed="${auto}">자동 재생 ${auto?'켬':'끔'}</button><a class="mut" target="_blank" rel="noopener" href="https://en.dict.naver.com/#/search?query=${encodeURIComponent(w[0].split(' / ')[0])}">네이버 사전</a></div></article>
+ ${one>=0?`<div class="act"><button id="pv" ${i?'':'disabled'}>이전</button><button id="kn" aria-pressed="${known(i)}">${known(i)?'외움 표시됨':'외움 표시'}</button><button id="nx" ${i<N-1?'':'disabled'}>다음</button></div>`:open?`<div class="act">${['모름','알겠음','쉬움'].map((n,g)=>`<button data-g="${g}" class="${g===1?'p':''}">${n}<small>${g?next(i,g).ivl+'일 뒤':'곧 다시'}</small></button>`).join('')}</div>`:'<div class="mid"><button id="sw" class="p" style="width:100%">뜻과 예문 보기</button></div>'}`;
+ $('#s1').onclick=()=>play(i,0);if(open)$('#s2').onclick=()=>play(i,1);$('#au').onclick=()=>{auto=!auto;try{localStorage.setItem(KEY+'-auto',auto?'1':'0')}catch{}draw();if(auto)play(i,0)};if(w[6])load(Math.floor(i/10)).catch(()=>{});
+ if(one>=0){$('#bk').onclick=()=>{sh=Math.floor(one/100);const k=one;one=-1;view='sheet';draw();$(`[data-k="${k}"]`)?.scrollIntoView({block:'center'})};$('#pv').onclick=()=>{one--;draw();if(auto)play(one,0)};$('#nx').onclick=()=>{one++;draw();if(auto)play(one,0)};$('#kn').onclick=()=>{toggle(i);draw()}}
+ else if(open)app.querySelectorAll('[data-g]').forEach(x=>x.onclick=()=>grade(+x.dataset.g));else $('#sw').onclick=()=>{open=true;draw()}}
+function prog(){const k=WORDS.filter((_,i)=>known(i)).length,s=WORDS.filter((_,i)=>get(i)?.due&&!known(i)).length;
+ app.innerHTML=`<div class="mid"><p class="big">${k} / ${N}</p><p>외운 단어입니다. 복습 중인 단어는 ${s}개, 오늘 볼 카드는 ${queue.length}개입니다.</p>${Array.from({length:SHEETS},(_,i)=>{const n=Math.min(100,N-i*100),c=cnt(i);return`<div class="pr"><span>${i+1}장</span><div class="track"><i style="width:${c/n*100}%"></i></div><span>${c}/${n}</span></div>`}).join('')}<p class="mut">단어표에서 네모를 눌렀거나, 카드 복습 간격이 21일 이상이 된 단어를 외운 것으로 셉니다. B1 전체는 ${TOTAL.toLocaleString()}개이고 지금은 ${N}개가 들어 있습니다.</p></div>`}
+function draw(){document.querySelectorAll('nav button').forEach(b=>b.dataset.v===view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));({sheet,card,prog})[view]()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{view=b.dataset.v;one=-1;build();draw();scrollTo(0,0);if(view==='card')next1()});
+addEventListener('keydown',e=>{if(view!=='card'||e.ctrlKey||e.metaKey||e.altKey||e.target.closest('button,a'))return;if(one<0&&queue.length){if(e.key===' '&&!open){e.preventDefault();open=true;draw()}else if(open&&/^[123]$/.test(e.key))grade(e.key-1)}});
+build();draw();
+(async()=>{try{db=window.claude?.use?await window.claude.use('db'):null}catch{db=null}
+ if(!db){status(local?'이 기기에 저장됨':'저장할 수 없음');return}
+ const late=setTimeout(()=>{if(!ready)status('계정 기록을 아직 불러오지 못했습니다. 이 기기에는 저장됩니다')},10000);
+ db.collection('progress').onSnapshot(s=>{const cloud={};s.docs.forEach(d=>Object.assign(cloud,d.data().c||{}));const ch=merge(cloud);if(ch)saveLocal();
+  if(!s.metadata?.fromCache&&!ready){ready=true;clearTimeout(late);for(const i in S)if(cloud['w'+i]!==S[i])dirty.add(Math.floor(i/100));if(dirty.size)flush();else status('내 계정에 저장됨')}
+  if(ch){const y=scrollY,q=queue[0];if(view==='sheet'){app.querySelectorAll('[data-k]').forEach(k=>k.setAttribute('aria-pressed',known(+k.dataset.k)));$('#cn').textContent=`${Math.min(100,N-sh*100)}개 중 ${cnt(sh)}개 외움`}else if(!open&&one<0){build();draw()}else if(view==='prog'){build();draw()}scrollTo(0,y)}
+ },()=>{ready=false;status('계정 연결이 끊겼습니다. 이 기기에는 저장됩니다')})})();
+}
+</script></body></html>
