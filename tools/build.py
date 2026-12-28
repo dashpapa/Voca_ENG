@@ -9,6 +9,7 @@
 import json, os, pathlib, subprocess, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from order import words
+from say import SAY
 R = pathlib.Path(__file__).parent.parent; T = R / 'tools'
 TAG = {'noun': '명', 'verb': '동', 'adjective': '형', 'adverb': '부', 'preposition': '전', 'conjunction': '접', 'modal auxiliary': '동', 'pronoun': '대', 'determiner': '형', 'number': '수', 'interjection': '감'}
 LV = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] in ('b1', 'b2', 'c1') else sys.exit('레벨을 적으세요: b1, b2, c1')
@@ -36,7 +37,7 @@ if '--audio' in sys.argv or redo:
         buf, pos, new = [], 0, []
         for w in rows[g:g+10]:
             o = []
-            for t, sp in ((w[0].split(' / ')[0] + '.', .85), (w[2], .92)):
+            for t, sp in ((SAY.get(h := w[0].split(' / ')[0], h) + '.', .85), (w[2], .92)):
                 y, r = say(t, sp); gap = np.zeros(int(.3*r), dtype=np.float32); buf += [gap, y]
                 o += [round((pos+len(gap))/r, 2), round((pos+len(gap)+len(y))/r, 2)]; pos += len(gap) + len(y)
             new.append(o)
