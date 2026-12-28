@@ -9,4 +9,5 @@ B1, B2 영어 단어장 웹앱입니다. 밀어서 넘기는 전체화면 단어
 - Octanove Vocabulary Profile C1/C2 1.0, Octanove Labs, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) (`tools/source/`, C1 단어 목록과 단어별 최저 레벨에 사용. `tools/todo/c1.tsv`와 C1 데이터는 같은 라이선스를 따름)
 - 발음기호: CMU Pronouncing Dictionary를 바탕으로 변환하고 일부 수정
 - 음성: Kokoro 82M (Apache 2.0) 합성 음성
+- 자주 쓰는 순서: [wordfreq](https://github.com/rspeer/wordfreq) 3.1.1 (Robyn Speer, 데이터 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/))의 빈도를 바탕으로 일부 보정 (`tools/*_freq.json`과 데이터 파일의 `FREQ`는 같은 라이선스를 따름)
 - 뜻, 예문, 번역, 한글 발음: Claude 작성
