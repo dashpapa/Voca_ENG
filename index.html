@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>B1 단어장</title>
-<meta name="claude:search" content="한국어 사용자를 위한 B1 영어 단어장. 100개씩 묶은 단어표에서 영어나 뜻을 빨간 시트로 가리고 스스로 시험하며, 발음기호와 한글 발음, 음성, 예문이 있는 단어 카드로 간격 반복 학습을 한다. 외운 단어와 진도를 저장하는 플래시카드 앱.">
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>영어 단어장</title>
+<meta name="claude:search" content="한국어 사용자를 위한 B1, B2 영어 단어장. 100개씩 묶은 단어표에서 영어나 뜻을 빨간 시트로 가리고 스스로 시험하며, 발음기호와 한글 발음, 음성, 예문이 있는 단어 카드로 간격 반복 학습을 한다. 외운 단어와 진도를 저장하는 플래시카드 앱.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--g0:light-dark(#e9eef2,#12151b);--g1:light-dark(#ff9d92,#8c2f42);--g2:light-dark(#86c8f2,#1f5a86);--g3:light-dark(#8edcc0,#1d6b56);--gh:light-dark(#ffffffb8,#ffffff2e);--gl:light-dark(#ffffff70,#ffffff14);--gb:light-dark(#ffffffd9,#ffffff40);--gs:light-dark(#2b3a5530,#00000066);--bg:light-dark(#fff,#17181b);--ink:light-dark(#16181d,#eceef1);--mut:light-dark(#5b616c,#a5abb6);--ln:light-dark(#d5d8de,#373b43);--ac:light-dark(#2460c4,#3573d6);--sheet:light-dark(#ef5767,#a93142);--soft:light-dark(#e6eefb,#1f2d45);--vb:#1d5c4a;--ad:light-dark(#d9dbe0,#454a54)}
@@ -8,7 +8,7 @@
 *{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
 button{font:inherit;color:inherit;background:none;border:1px solid var(--ln);border-radius:6px;min-height:44px;padding:8px 14px;cursor:pointer}button:disabled{opacity:.4;cursor:default}
 button.p{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
-.w{max-width:1120px;margin:auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}header{border-bottom:2px solid var(--ink)}header .w{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding-top:max(10px,env(safe-area-inset-top))}h1{font-size:22px;margin:0}
+.w{max-width:1120px;margin:auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}header{border-bottom:2px solid var(--ink)}header .w{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding-top:max(10px,env(safe-area-inset-top))}h1{font-size:22px;margin:0}#lv{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--ln);border-radius:6px;min-height:44px;padding:4px 8px}
 nav{display:flex;gap:4px}nav button{border:0;border-radius:0;border-bottom:4px solid transparent}nav [aria-current]{border-color:var(--ac);font-weight:700}#st{margin-left:auto}
 .mut{color:var(--mut);font-size:14px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.bar{padding:14px 0}
 .seg button{border-radius:0;margin-left:-1px}.seg button:first-child{border-radius:6px 0 0 6px}.seg button:last-child{border-radius:0 6px 6px 0}.seg{display:flex;padding-left:1px}[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
@@ -33,12 +33,16 @@ em{font:700 11px/16px inherit;font-style:normal;font-size:11px;line-height:16px;
 .lb{position:absolute;padding:8px 20px;border-radius:6px;color:#fff;font-weight:700;font-size:20px;white-space:nowrap;opacity:0;pointer-events:none}.lb.u{bottom:18%;left:50%;transform:translateX(-50%);background:var(--vb)}.lb.x{top:20px;left:20px;background:var(--ac)}.hint{position:absolute;bottom:40px;left:16px;right:16px;margin:0;text-align:center;pointer-events:none}
 footer{margin:32px 0;padding-top:12px;border-top:1px solid var(--ln)}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header><div class="w"><h1>B1 단어장</h1><nav><button data-v="deck">단어장</button><button data-v="sheet">단어표</button><button data-v="card">카드</button><button data-v="scrap">스크랩</button><button data-v="prog">진도</button></nav><span id="st" class="mut" role="status">기록을 불러오는 중</span></div></header>
-<main class="w"><div id="app"></div><footer class="mut">레벨 자료: CEFR-J Wordlist 1.5 (Yukio Tono, TUFS). 뜻, 예문, 번역, 한글 발음은 Claude가 작성했습니다. 발음기호는 미국식이며 CMU Pronouncing Dictionary를 바탕으로 했습니다. 음성은 Kokoro 82M(Apache 2.0)으로 만든 합성 음성입니다.</footer></main>
+<header><div class="w"><h1><select id="lv" aria-label="레벨 고르기"></select></h1><nav><button data-v="deck">단어장</button><button data-v="sheet">단어표</button><button data-v="card">카드</button><button data-v="scrap">스크랩</button><button data-v="prog">진도</button></nav><span id="st" class="mut" role="status">기록을 불러오는 중</span></div></header>
+<main class="w"><div id="app"></div><footer class="mut">레벨 자료: CEFR-J Wordlist 1.5 (Yukio Tono, TUFS), Octanove Vocabulary Profile C1/C2 1.0 (Octanove Labs, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). 뜻, 예문, 번역, 한글 발음은 Claude가 작성했습니다. 발음기호는 미국식이며 CMU Pronouncing Dictionary를 바탕으로 했습니다. 음성은 Kokoro 82M(Apache 2.0)으로 만든 합성 음성입니다.</footer></main>
 <div id="deck" role="dialog" aria-modal="true" aria-label="단어장" hidden></div>
-<script src="data.js"></script><script>
+<script src="levels.js"></script><script>
+// 레벨은 #b2 같은 주소나 마지막에 고른 값으로 정하고, 그 레벨의 데이터만 읽는다. B1은 예전 기록과 이어지도록 파일과 저장 이름이 다르다.
+const LV=(()=>{const h=location.hash.slice(1);if(LEVELS.includes(h))return h;try{const v=localStorage.getItem('voca-level');if(LEVELS.includes(v))return v}catch{}return LEVELS[0]})();
+document.write(`<script src="${LV==='b1'?'data.js':`data-${LV}.js`}"><\/script>`);
+</script><script>
 {
-const $=s=>document.querySelector(s),app=$('#app'),KEY='b1-vocab-v1',PER=20,N=WORDS.length,SHEETS=Math.ceil(N/100);
+const $=s=>document.querySelector(s),app=$('#app'),KEY=LV+'-vocab-v1',DOC=LV==='b1'?'progress/':`progress/${LV}-`,AUD=LV==='b1'?'a/':`a/${LV}/`,PER=20,N=WORDS.length,SHEETS=Math.ceil(N/100);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const tag=m=>m.split('/').map(x=>`<span><em class="t${x[0]}">${x[0]}</em>${esc(x.slice(2))}</span>`).join('');
 const day=(n=0)=>{const d=new Date();d.setHours(12);d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -55,7 +59,7 @@ try{merge(JSON.parse(localStorage.getItem(KEY)||'{}'));mergeX(JSON.parse(localSt
 let db=null,ready=false,timer=0,busy=false;const dirty=new Set(),status=t=>$('#st').textContent=t;
 const chunk=c=>Object.fromEntries(Object.entries(S).filter(([i])=>Math.floor(i/100)===c).map(([i,v])=>['w'+i,v]));
 async function flush(){if(!ready||busy||!dirty.size)return;busy=true;status('저장 중');
- for(const c of[...dirty]){dirty.delete(c);try{await(c==='x'?db.doc('progress/scrap').set({c:{},x:keyed(X)}):db.doc('progress/s'+(c+1)).set({c:chunk(c)}))}catch{dirty.add(c);busy=false;status('계정에 저장하지 못했습니다. 다시 시도합니다');clearTimeout(timer);timer=setTimeout(flush,15000);return}}
+ for(const c of[...dirty]){dirty.delete(c);try{await(c==='x'?db.doc(DOC+'scrap').set({l:LV,c:{},x:keyed(X)}):db.doc(DOC+'s'+(c+1)).set({l:LV,c:chunk(c)}))}catch{dirty.add(c);busy=false;status('계정에 저장하지 못했습니다. 다시 시도합니다');clearTimeout(timer);timer=setTimeout(flush,15000);return}}
  busy=false;if(dirty.size)flush();else status('내 계정에 저장됨')}
 function put(i,o){S[i]=[o.due||'',o.ivl,Math.round(o.ease*100)/100,Date.now(),o.k?1:0,o.f||''].join('|');saved(Math.floor(i/100))}
 function putX(i,on){X[i]=(on?1:0)+'|'+Date.now();saved('x')}
@@ -67,7 +71,7 @@ try{sh=Math.min(SHEETS-1,Math.max(0,+localStorage.getItem(KEY+'-sheet')||0))}cat
 const NC=navigator.audioSession;try{if(NC)NC.type='playback'}catch{}
 let ac=null,src=null,auto=false;const bufs=new Map();try{auto=localStorage.getItem(KEY+'-auto')==='1'}catch{}
 const ctx=()=>ac||(ac=new(window.AudioContext||window.webkitAudioContext)());
-const load=g=>{if(!bufs.has(g)){if(bufs.size>5)bufs.delete(bufs.keys().next().value);const q=fetch(`a/g${g+1}.mp3`).then(x=>{if(!x.ok)throw 0;return x.arrayBuffer()}).then(b=>ctx().decodeAudioData(b));q.catch(()=>bufs.delete(g));bufs.set(g,q)}return bufs.get(g)};
+const load=g=>{if(!bufs.has(g)){if(bufs.size>5)bufs.delete(bufs.keys().next().value);const q=fetch(`${AUD}g${g+1}.mp3`).then(x=>{if(!x.ok)throw 0;return x.arrayBuffer()}).then(b=>ctx().decodeAudioData(b));q.catch(()=>bufs.delete(g));bufs.set(g,q)}return bufs.get(g)};
 let turn=0;async function play(i,k){const my=++turn;window.speechSynthesis?.cancel();try{src?.stop()}catch{}src=null;
  try{const o=WORDS[i][6];if(!o)throw 0;const c=ctx();c.resume();const b=await load(Math.floor(i/10));if(my!==turn)return;const s=c.createBufferSource();s.buffer=b;s.connect(c.destination);const a=Math.max(0,o[k*2]-.1);s.start(0,a,o[k*2+1]-a+.15);src=s}
  catch{if(my===turn)say(k?WORDS[i][2]:WORDS[i][0].split(' / ')[0])}}
@@ -97,7 +101,7 @@ function card(){const i=one>=0?one:queue[0];
  if(one>=0){$('#bk').onclick=()=>{sh=Math.floor(one/100);const k=one;one=-1;view=from;draw();$(`[data-k="${k}"]`)?.scrollIntoView({block:'center'})};$('#pv').onclick=()=>{one--;draw();if(auto)play(one,0)};$('#nx').onclick=()=>{one++;draw();if(auto)play(one,0)};$('#kn').onclick=()=>{toggle(i);draw()}}
  else if(open)app.querySelectorAll('[data-g]').forEach(x=>x.onclick=()=>grade(+x.dataset.g));else $('#sw').onclick=()=>{open=true;draw()}}
 function prog(){const k=WORDS.filter((_,i)=>known(i)).length,s=WORDS.filter((_,i)=>get(i)?.due&&!known(i)).length;
- app.innerHTML=`<div class="mid"><p class="big">${k} / ${N}</p><p>외운 단어입니다. 복습 중인 단어는 ${s}개, 오늘 볼 카드는 ${queue.length}개입니다.</p>${Array.from({length:SHEETS},(_,i)=>{const n=Math.min(100,N-i*100),c=cnt(i);return`<div class="pr"><span>${i+1}장</span><div class="track"><i style="width:${c/n*100}%"></i></div><span>${c}/${n}</span></div>`}).join('')}<p class="mut">단어표에서 네모를 눌렀거나, 카드 복습 간격이 21일 이상이 된 단어를 외운 것으로 셉니다. B1 전체는 ${TOTAL.toLocaleString()}개이고 지금은 ${N}개가 들어 있습니다.</p></div>`}
+ app.innerHTML=`<div class="mid"><p class="big">${k} / ${N}</p><p>외운 단어입니다. 복습 중인 단어는 ${s}개, 오늘 볼 카드는 ${queue.length}개입니다.</p>${Array.from({length:SHEETS},(_,i)=>{const n=Math.min(100,N-i*100),c=cnt(i);return`<div class="pr"><span>${i+1}장</span><div class="track"><i style="width:${c/n*100}%"></i></div><span>${c}/${n}</span></div>`}).join('')}<p class="mut">단어표에서 네모를 눌렀거나, 카드 복습 간격이 21일 이상이 된 단어를 외운 것으로 셉니다. ${LV.toUpperCase()} 전체는 ${TOTAL.toLocaleString()}개이고 지금은 ${N}개가 들어 있습니다.</p></div>`}
 function scrap(){const l=WORDS.map((_,i)=>i).filter(scrapped).sort((a,b)=>X[b].slice(2)-X[a].slice(2));
  app.innerHTML=l.length?`<div class="bar row"><button id="go" class="p">스크랩만 넘기기</button><span class="mut">${l.length}개</span></div><p class="mut" style="margin:0 0 10px">단어를 누르면 예문 카드가 열립니다. ×를 누르면 스크랩에서 빠집니다.</p><div class="list">${l.map(i=>`<div class="r"><span class="n">${i+1}</span><button class="rm" data-x="${i}" aria-label="${esc(WORDS[i][0])} 스크랩에서 빼기">×</button><button class="en" lang="en" data-k="${i}" data-o="${i}">${esc(WORDS[i][0])}</button><button class="mean" data-o="${i}">${tag(WORDS[i][1])}</button></div>`).join('')}</div>`
  :'<div class="mid"><p class="big">0개</p><p>스크랩한 단어가 없습니다. 단어장에서 모르는 단어를 옆으로 밀면 여기에 모입니다.</p><button id="go" class="p">단어장 열기</button></div>';
@@ -140,11 +144,13 @@ addEventListener('keydown',e=>{if(dk.hidden||e.ctrlKey||e.metaKey||e.altKey)retu
 function draw(){document.body.dataset.v=view;document.querySelectorAll('nav button').forEach(b=>b.dataset.v===view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));({sheet,card,scrap,prog})[view]()}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{if(b.dataset.v==='deck')return deckOpen(false);view=b.dataset.v;one=-1;build();draw();scrollTo(0,0);if(view==='card')next1()});
 addEventListener('keydown',e=>{if(!dk.hidden||view!=='card'||e.ctrlKey||e.metaKey||e.altKey||e.target.closest('button,a'))return;if(one<0&&queue.length){if(e.key===' '&&!open){e.preventDefault();open=true;draw()}else if(open&&/^[123]$/.test(e.key))grade(e.key-1)}});
+const lv=$('#lv');lv.innerHTML=LEVELS.map(l=>`<option value="${l}" ${l===LV?'selected':''}>${l.toUpperCase()} 단어장</option>`).join('');document.title=LV.toUpperCase()+' 단어장';
+lv.onchange=async()=>{const v=lv.value;lv.disabled=true;clearTimeout(timer);if(ready)for(let i=0;i<30&&(busy||dirty.size);i++){flush();await new Promise(r=>setTimeout(r,100))}try{localStorage.setItem('voca-level',v)}catch{}location.hash=v;location.reload()};
 build();draw();
 (async()=>{try{db=window.claude?.use?await window.claude.use('db'):null}catch{db=null}
  if(!db){status(local?'이 기기에 저장됨':'저장할 수 없음');return}
  const late=setTimeout(()=>{if(!ready)status('계정 기록을 아직 불러오지 못했습니다. 이 기기에는 저장됩니다')},10000);
- db.collection('progress').onSnapshot(s=>{const cloud={},cx={};s.docs.forEach(d=>{Object.assign(cloud,d.data().c||{});Object.assign(cx,d.data().x||{})});const a=merge(cloud),ch=mergeX(cx)||a;if(ch)saveLocal();
+ db.collection('progress').onSnapshot(s=>{const cloud={},cx={};s.docs.forEach(d=>{if((d.data().l||'b1')!==LV)return;Object.assign(cloud,d.data().c||{});Object.assign(cx,d.data().x||{})});const a=merge(cloud),ch=mergeX(cx)||a;if(ch)saveLocal();
   if(!s.metadata?.fromCache&&!ready){ready=true;clearTimeout(late);for(const i in S)if(cloud['w'+i]!==S[i])dirty.add(Math.floor(i/100));for(const i in X)if(cx['w'+i]!==X[i])dirty.add('x');if(dirty.size)flush();else status('내 계정에 저장됨')}
   if(ch){const y=scrollY,q=queue[0];if(view==='sheet'){app.querySelectorAll('[data-k]').forEach(k=>k.setAttribute('aria-pressed',known(+k.dataset.k)));$('#cn').textContent=`${Math.min(100,N-sh*100)}개 중 ${cnt(sh)}개 외움`}else if(!open&&one<0){build();draw()}else if(view==='prog'){build();draw()}scrollTo(0,y)}
  },()=>{ready=false;status('계정 연결이 끊겼습니다. 이 기기에는 저장됩니다')})})();
