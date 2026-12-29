@@ -31,7 +31,7 @@ em{font:700 11px/16px inherit;font-style:normal;font-size:11px;line-height:16px;
 .top{display:flex;align-items:center;justify-content:space-between;color:var(--mut);font-size:14px;flex:none}.top button{border:0;min-width:64px}.stage{flex:1;min-height:0;position:relative}
 .dk{position:absolute;inset:8px 16px 20px;max-width:560px;margin:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;outline:0}.dk.mv{transition:transform .2s ease-out}.fl{position:absolute;inset:0}
 .fc{position:absolute;inset:0;transition:visibility 0s .16s;display:flex;flex-direction:column;justify-content:center;padding:16px}.bk,.flip .fr{visibility:hidden}.flip .bk{visibility:visible}.fc.fr{align-items:center;text-align:center;font-weight:700;line-height:1.15}.fc.bk{padding:16px 22px}.fc .mean{font-size:20px;font-weight:600;margin-top:14px;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:2px 10px}
-.lb{position:absolute;padding:8px 20px;border-radius:6px;color:#fff;font-weight:700;font-size:20px;white-space:nowrap;opacity:0;pointer-events:none}.lb.u{bottom:18%;left:50%;transform:translateX(-50%);background:var(--vb)}.lb.x{top:20px;left:20px;background:var(--ac)}.hint{position:absolute;bottom:40px;left:16px;right:16px;margin:0;text-align:center;pointer-events:none}
+.lb{position:absolute;padding:8px 20px;border-radius:6px;color:#fff;font-weight:700;font-size:20px;white-space:nowrap;opacity:0;pointer-events:none}.lb.u{bottom:18%;left:50%;transform:translateX(-50%);background:var(--vb)}.lb.x{top:20px;left:20px;background:var(--ac)}.lb.d{top:20px;left:50%;transform:translateX(-50%);background:#475063}.hint{position:absolute;bottom:40px;left:16px;right:16px;margin:0;text-align:center;pointer-events:none}
 footer{margin:32px 0;padding-top:12px;border-top:1px solid var(--ln)}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header><div class="w"><h1><select id="lv" aria-label="레벨 고르기"></select></h1><nav><button data-v="deck">단어장</button><button data-v="sheet">단어표</button><button data-v="card">카드</button><button data-v="scrap">스크랩</button><button data-v="prog">진도</button></nav><span id="st" class="mut" role="status">기록을 불러오는 중</span></div></header>
@@ -117,7 +117,7 @@ function scrap(){const l=WORDS.map((_,i)=>i).filter(scrapped).sort((a,b)=>X[b].s
  $('#go').onclick=()=>deckOpen(l.length>0);
  app.querySelectorAll('[data-x]').forEach(x=>x.onclick=()=>{putX(+x.dataset.x,false);build();draw()});
  app.querySelectorAll('[data-o]').forEach(x=>x.onclick=()=>{one=+x.dataset.o;from='scrap';open=true;view='card';draw();scrollTo(0,0);if(auto)play(one,0)})}
-// 전체화면 단어장. 위로 밀면 외움, 왼쪽이나 오른쪽으로 밀면 스크랩과 오늘 복습, 누르면 뒤집기.
+// 전체화면 단어장. 위로 밀면 외움, 왼쪽이나 오른쪽으로 밀면 스크랩과 오늘 복습, 아래로 밀면 이전 카드로 되돌리기, 누르면 뒤집기.
 const dk=$('#deck'),shell=[$('header'),$('main')];let dl=[],dp=0,ds=false,hist=[],lock=false,hint=true;try{hint=!localStorage.getItem(KEY+'-hint')}catch{}
 const hush=()=>{turn++;window.speechSynthesis?.cancel();try{src?.stop()}catch{}src=null};
 function deckOpen(s){ds=s;dl=O.filter(i=>s?scrapped(i):!known(i)&&!scrapped(i));dp=0;hist=[];lock=false;
@@ -128,28 +128,30 @@ function deckShut(back){if(dk.hidden)return;hush();dk.hidden=true;dk.innerHTML='
  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});if(!back&&history.state?.deck)history.back();build();draw()}
 addEventListener('popstate',()=>deckShut(true));
 function deck(){const i=dl[dp],w=WORDS[i],top=`<div class="top"><button id="dx">닫기</button><span>${w?`남은 단어 ${dl.length-dp}`:''}</span><button id="du" ${hist.length?'':'disabled'}>되돌리기</button></div>`;
- if(!w){const n=WORDS.filter((_,j)=>scrapped(j)).length;dk.innerHTML=top+`<div class="stage"><div class="fc fr"><p class="big">끝</p><p style="font-weight:400">${ds?'스크랩을':'단어를'} 모두 넘겼습니다. 스크랩에 ${n}개가 있습니다.</p>${n?'<button id="dg" class="p">스크랩만 넘기기</button>':''}</div></div>`;if(n)$('#dg').onclick=()=>deckOpen(true)}
+ if(!w){const n=WORDS.filter((_,j)=>scrapped(j)).length;dk.innerHTML=top+`<div class="stage"><div class="fc fr"><p class="big">끝</p><p style="font-weight:400">${ds?'스크랩을':'단어를'} 모두 넘겼습니다. 스크랩에 ${n}개가 있습니다.</p>${n?'<button id="dg" class="p">스크랩만 넘기기</button>':''}</div></div>`;if(n)$('#dg').onclick=()=>deckOpen(true);
+  let y0=null;const g=$('.stage');g.style.touchAction='none';g.onpointerdown=e=>{y0=[e.clientX,e.clientY]};g.onpointerup=e=>{if(y0&&e.clientY-y0[1]>Math.max(90,Math.abs(e.clientX-y0[0])))undo();y0=null}}
  else{const L=Math.max(...w[0].split(/[ -]/).map(x=>x.length));
-  dk.innerHTML=top+`<div class="stage"><div class="dk" tabindex="-1"><div class="fl gl"><div class="fc fr" lang="en" style="font-size:min(76px,${Math.floor(112/Math.max(L,6))}vw)">${esc(w[0])}</div><div class="fc bk" inert><p class="hw${w[0].length>20?' lw':''}" lang="en">${esc(w[0])}</p><p class="pn"><span lang="en-fonipa">${w[4]?`[${esc(w[4])}]`:''}</span><span>${esc(w[5])}</span></p><div class="mean">${tag(w[1])}</div><p class="ex" lang="en">${hl(w)}</p><p class="mut" style="margin-top:0;font-size:16px">${esc(w[3])}</p><div class="row"><button id="d1">단어 듣기</button><button id="d2">예문 듣기</button></div></div></div><span class="lb u">아는 단어</span><span class="lb x">스크랩</span></div>${hint?'<p class="mut hint">위로 밀면 아는 단어, 옆으로 밀면 스크랩<br>누르면 뜻과 예문</p>':''}</div>`;
+  dk.innerHTML=top+`<div class="stage"><div class="dk" tabindex="-1"><div class="fl gl"><div class="fc fr" lang="en" style="font-size:min(76px,${Math.floor(112/Math.max(L,6))}vw)">${esc(w[0])}</div><div class="fc bk" inert><p class="hw${w[0].length>20?' lw':''}" lang="en">${esc(w[0])}</p><p class="pn"><span lang="en-fonipa">${w[4]?`[${esc(w[4])}]`:''}</span><span>${esc(w[5])}</span></p><div class="mean">${tag(w[1])}</div><p class="ex" lang="en">${hl(w)}</p><p class="mut" style="margin-top:0;font-size:16px">${esc(w[3])}</p><div class="row"><button id="d1">단어 듣기</button><button id="d2">예문 듣기</button></div></div></div><span class="lb u">아는 단어</span><span class="lb x">스크랩</span><span class="lb d">이전 카드</span></div>${hint?'<p class="mut hint">위로 밀면 아는 단어, 옆으로 밀면 스크랩<br>아래로 밀면 이전 카드, 누르면 뜻과 예문</p>':''}</div>`;
   $('#d1').onclick=()=>play(i,0);$('#d2').onclick=()=>play(i,1);drag($('.dk'));$('.dk').focus({preventScroll:true});ahead(i,dl[dp+1]);if(auto)play(i,0)}
  $('#dx').onclick=()=>deckShut();$('#du').onclick=undo}
 function flip(){const c=$('.dk');if(!c||lock)return;const f=c.classList.toggle('flip');c.querySelector('.fr').inert=f;c.querySelector('.bk').inert=!f;
  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const y=(d,o)=>({transform:`perspective(1400px) rotateY(${d}deg)`,offset:o});c.querySelector('.fl').animate([y(0,0),y(90,.5),y(-90,.5),y(0,1)],320)}}
-function move(c,x,y){c.style.transform=x||y?`translate(${x}px,${y}px) rotate(${x/40}deg)`:'';const up=-y>Math.abs(x);c.querySelector('.u').style.opacity=up?Math.min(1,-y/90):0;const l=c.querySelector('.x');l.style.opacity=up?0:Math.min(1,Math.abs(x)/90);l.style.left=x<0?'auto':'20px';l.style.right=x<0?'20px':'auto'}
-function judge(ok,side=1){const c=$('.dk');if(!c||lock)return;lock=true;hush();const i=dl[dp],b=base(i);hist.push([i,b,scrapped(i)]);
+function move(c,x,y){c.style.transform=x||y?`translate(${x}px,${y}px) rotate(${x/40}deg)`:'';const up=-y>Math.abs(x),dn=y>Math.abs(x);c.querySelector('.u').style.opacity=up?Math.min(1,-y/90):0;const l=c.querySelector('.x');c.querySelector('.d').style.opacity=dn&&hist.length?Math.min(1,y/90):0;l.style.opacity=up||dn?0:Math.min(1,Math.abs(x)/90);l.style.left=x<0?'auto':'20px';l.style.right=x<0?'20px':'auto'}
+function judge(ok,side=1){const c=$('.dk');if(!c||lock)return;lock=true;hush();const i=dl[dp],b=base(i);hist.push([i,b,scrapped(i),ok?0:side*innerWidth*1.2,ok?-innerHeight*1.1:0]);
  if(ok)put(i,{...b,k:true,f:b.f||day()});else if(!scrapped(i)){put(i,{...b,...next(i,0),k:false,f:b.f||day()});putX(i,true)}
  if(hint){hint=false;try{localStorage.setItem(KEY+'-hint','1')}catch{}}
  c.classList.add('mv');move(c,ok?0:side*innerWidth*1.2,ok?-innerHeight*1.1:0);setTimeout(()=>{if(dk.hidden)return;lock=false;dp++;deck()},200)}
-function undo(){if(lock||!hist.length)return;hush();const[i,b,x]=hist.pop();put(i,b);if(!!X[i]?.startsWith('1')!==x)putX(i,x);dp--;deck()}
+function undo(){if(lock||!hist.length)return;hush();const[i,b,x,dx,dy]=hist.pop();put(i,b);if(!!X[i]?.startsWith('1')!==x)putX(i,x);dp--;deck();
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)$('.dk').animate([{transform:`translate(${dx}px,${dy}px) rotate(${dx/40}deg)`},{transform:'none'}],{duration:220,easing:'ease-out'})}
 function drag(c){let s=null;
  // 관성 스크롤로 처리되면 민 직후의 탭이 무시되므로 막는다.
  c.addEventListener('touchmove',e=>{if(s?.m)e.preventDefault()},{passive:false});
  c.onpointerdown=e=>{if(lock||!e.isPrimary||e.button)return;s={x:e.clientX,y:e.clientY,t:e.timeStamp,m:false};c.classList.remove('mv')};
- c.onpointermove=e=>{if(!s||!e.isPrimary||lock)return;const x=e.clientX-s.x,y=e.clientY-s.y;if(!s.m){if(Math.hypot(x,y)<10)return;s.m=true;c.setPointerCapture(e.pointerId)}move(c,x,y>0?y*.2:y)};
+ c.onpointermove=e=>{if(!s||!e.isPrimary||lock)return;const x=e.clientX-s.x,y=e.clientY-s.y;if(!s.m){if(Math.hypot(x,y)<10)return;s.m=true;c.setPointerCapture(e.pointerId)}move(c,x,y>0&&!hist.length?y*.2:y)};
  c.onpointerup=e=>{if(!s||!e.isPrimary)return;const q=s,x=e.clientX-q.x,y=e.clientY-q.y,v=Math.max(1,e.timeStamp-q.t);s=null;if(!q.m){if(!e.target.closest('button'))flip();return}
-  const go=d=>d>90||d>35&&d/v>.4;if(-y>Math.abs(x)&&go(-y))judge(true);else if(Math.abs(x)>Math.abs(y)&&go(Math.abs(x)))judge(false,Math.sign(x));else{c.classList.add('mv');move(c,0,0)}};
+  const go=d=>d>90||d>35&&d/v>.4;if(-y>Math.abs(x)&&go(-y))judge(true);else if(y>Math.abs(x)&&go(y)&&hist.length)undo();else if(Math.abs(x)>Math.abs(y)&&go(Math.abs(x)))judge(false,Math.sign(x));else{c.classList.add('mv');move(c,0,0)}};
  c.onpointercancel=()=>{s=null;if(lock)return;c.classList.add('mv');move(c,0,0)}}
-addEventListener('keydown',e=>{if(dk.hidden||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='Escape')return deckShut();if(e.key===' '&&e.target.closest('button'))return;const f={ArrowUp:()=>judge(true),ArrowRight:()=>judge(false),ArrowLeft:()=>judge(false,-1),Backspace:undo,' ':flip}[e.key];if(f){e.preventDefault();if(!e.repeat)f()}});
+addEventListener('keydown',e=>{if(dk.hidden||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='Escape')return deckShut();if(e.key===' '&&e.target.closest('button'))return;const f={ArrowUp:()=>judge(true),ArrowDown:undo,ArrowRight:()=>judge(false),ArrowLeft:()=>judge(false,-1),Backspace:undo,' ':flip}[e.key];if(f){e.preventDefault();if(!e.repeat)f()}});
 function draw(){document.body.dataset.v=view;document.querySelectorAll('nav button').forEach(b=>b.dataset.v===view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));({sheet,card,scrap,prog})[view]()}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{if(b.dataset.v==='deck')return deckOpen(false);view=b.dataset.v;one=-1;build();draw();scrollTo(0,0);if(view==='card')next1()});
 addEventListener('keydown',e=>{if(!dk.hidden||view!=='card'||e.ctrlKey||e.metaKey||e.altKey||e.target.closest('button,a'))return;if(one<0&&queue.length){if(e.key===' '&&!open){e.preventDefault();open=true;draw()}else if(open&&/^[123]$/.test(e.key))grade(e.key-1)}});
