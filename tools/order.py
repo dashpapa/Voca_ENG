@@ -6,7 +6,7 @@ L = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
 # 원자료의 오타와 품사 오류. 순서를 정한 뒤에 고치므로 번호는 그대로다.
 SPELL = {'chauffer': 'chauffeur', 'unscathing': 'unscathed'}
 POS = {'paramedic': ['noun'], 'referent': ['noun'], 'ow': ['interjection'], 'repaint': ['verb'], 'blurt': ['verb'], 'traverse': ['verb'], 'prance': ['verb'], 'hone': ['verb'], 'refresh': ['verb'], 'exaggerate': ['verb'], 'trample': ['verb'], 'roam': ['verb'], 'ravage': ['verb'], 'bombard': ['verb'], 'anticancer': ['adjective'], 'verse': ['noun'], 'pandemic': ['noun'],
-       'enviable': ['adjective'], 'automatic': ['adjective'], 'chauffeur': ['noun', 'verb']}
+       'quirky': ['adjective'], 'durable': ['adjective'], 'eclectic': ['adjective'], 'jersey': ['noun'], 'repute': ['noun'], 'overdraft': ['noun'], 'enviable': ['adjective'], 'automatic': ['adjective'], 'chauffeur': ['noun', 'verb']}
 def words(level='b1'):
     lv = level.upper()
     rows = []
