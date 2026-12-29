@@ -7,7 +7,10 @@ L = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
 SPELL = {'chauffer': 'chauffeur', 'unscathing': 'unscathed'}
 POS = {'paramedic': ['noun'], 'referent': ['noun'], 'ow': ['interjection'], 'repaint': ['verb'], 'blurt': ['verb'], 'traverse': ['verb'], 'prance': ['verb'], 'hone': ['verb'], 'refresh': ['verb'], 'exaggerate': ['verb'], 'trample': ['verb'], 'roam': ['verb'], 'ravage': ['verb'], 'bombard': ['verb'], 'anticancer': ['adjective'], 'verse': ['noun'], 'pandemic': ['noun'],
        'quirky': ['adjective'], 'durable': ['adjective'], 'eclectic': ['adjective'], 'jersey': ['noun'], 'repute': ['noun'], 'overdraft': ['noun'], 'enviable': ['adjective'], 'automatic': ['adjective'], 'chauffeur': ['noun', 'verb']}
+KO = {'명': 'noun', '동': 'verb', '형': 'adjective', '부': 'adverb', '전': 'preposition', '접': 'conjunction'}
 def words(level='b1'):
+    # 직접 준비한 목록(legal, gre)은 받은 순서 그대로 쓴다
+    if level in ('legal', 'gre'): return [(w, [KO[c] for c in p.split(',')]) for w, p in (l.split('\t') for l in open(S / f'{level}.tsv', encoding='utf-8').read().splitlines())]
     lv = level.upper()
     rows = []
     for f in ('cefrj-vocabulary-profile-1.5', 'octanove-vocabulary-profile-c1c2-1.0'):

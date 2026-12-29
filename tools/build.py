@@ -9,10 +9,11 @@
 import json, os, pathlib, subprocess, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from order import words
-from say import SAY
+from say import spoken
 R = pathlib.Path(__file__).parent.parent; T = R / 'tools'
 TAG = {'noun': '명', 'verb': '동', 'adjective': '형', 'adverb': '부', 'preposition': '전', 'conjunction': '접', 'modal auxiliary': '동', 'pronoun': '대', 'determiner': '형', 'number': '수', 'interjection': '감'}
-LV = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] in ('b1', 'b2', 'c1') else sys.exit('레벨을 적으세요: b1, b2, c1')
+LEVELS = ('b1', 'b2', 'c1', 'legal', 'gre')
+LV = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] in LEVELS else sys.exit('레벨을 적으세요: ' + ', '.join(LEVELS))
 AUD = R / 'a' if LV == 'b1' else R / 'a' / LV; AUD.mkdir(parents=True, exist_ok=True)
 order = words(LV); rows = []
 for l in open(T / f'{LV}.txt', encoding='utf-8'):
@@ -37,7 +38,8 @@ if '--audio' in sys.argv or redo:
         buf, pos, new = [], 0, []
         for w in rows[g:g+10]:
             o = []
-            for t, sp in ((SAY.get(h := w[0].split(' / ')[0], h) + '.', .85), (w[2], .92)):
+            sw, se = spoken(LV, w[0].split(' / ')[0], w[2])
+            for t, sp in ((sw + '.', .85), (se, .92)):
                 y, r = say(t, sp); gap = np.zeros(int(.3*r), dtype=np.float32); buf += [gap, y]
                 o += [round((pos+len(gap))/r, 2), round((pos+len(gap)+len(y))/r, 2)]; pos += len(gap) + len(y)
             new.append(o)
@@ -53,4 +55,4 @@ name = lambda l: 'data.js' if l == 'b1' else f'data-{l}.js'
     '// [단어, 품사와 뜻, 예문, 번역, 발음기호, 한글 발음, [단어 시작, 끝, 예문 시작, 끝](초)]\n'
     f'const TOTAL={len(order)};\nconst WORDS=[\n' + ',\n'.join(json.dumps(x, ensure_ascii=False) for x in out) + '\n];\n' + FREQ, encoding='utf-8')
 print(len(out), '단어,', sum(len(x) == 7 for x in out), '개에 음성 있음')
-(R / 'levels.js').write_text('// tools/build.py가 만든 파일. 데이터가 있는 레벨 목록.\nconst LEVELS=' + json.dumps([l for l in ('b1', 'b2', 'c1') if (R / name(l)).exists()]) + ';\n', encoding='utf-8')
+(R / 'levels.js').write_text('// tools/build.py가 만든 파일. 데이터가 있는 레벨 목록.\nconst LEVELS=' + json.dumps([l for l in LEVELS if (R / name(l)).exists()]) + ';\n', encoding='utf-8')
