@@ -48,7 +48,7 @@ EX = {
     'eminent domain': 'eminent doe-main', 'germane': 'jer-main', 'urbane': 'er-bane', 'pastiche': 'pass-teesh',
     'curmudgeon': 'ker-mudgin', 'grandiloquent': 'gran-dillaquent', 'iconoclast': 'eye-conna-clast',
     'querulous': 'kwerrulous', 'circumvent': 'circum-vent', 'maladroit': 'mala-droit', 'effete': 'if-feet',
-    'supine': 'soo-pine', 'dilate': 'die-late', 'ennui': 'on-wee', 'probity': 'proh-bitty', 'dolorous': 'doaler-us',
+    'supine': 'soo-pine', 'dilate': 'die-late', 'ennui': 'on-wee', 'rapprochement': 'rap-roash-mahn', 'probity': 'proh-bitty', 'dolorous': 'doaler-us',
     'grandiose': 'grandy-ose', 'archipelago': 'arkapella-go', 'sinecure': 'sigh-nick-your', 'execrable': 'ecksicrable',
     'modish': 'moadish', 'vicissitude': 'vississi-tude', 'arboreal': 'are-boreal',
 }
