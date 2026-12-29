@@ -6,7 +6,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from wordfreq import zipf_frequency
 from order import words
 # 이름, 약자, 다른 단어와 철자가 겹쳐 점수가 부풀려진 단어의 보정값
-FIX = {'times': 4.0, 'united': 4.0, 'means': 4.5, 'god': 5.0, 'western': 4.8, 'found': 3.8, 'march': 4.0, 'pa': 3.0, 'pi': 3.2, 'ram': 3.4, 'lance': 2.9, 'ling': 1.5, 'baker': 3.8, 'vice': 3.8, 'first person': 2.8, 'second person': 2.6, 'third person': 2.8, 'first language': 3.2}
+FIX = {'times': 4.0, 'united': 4.0, 'means': 4.5, 'god': 5.0, 'western': 4.8, 'found': 3.8, 'march': 4.0, 'pa': 3.0, 'pi': 3.2, 'ram': 3.4, 'lance': 2.9, 'ling': 1.5, 'baker': 3.8, 'vice': 3.8, 'first person': 2.8, 'second person': 2.6, 'third person': 2.8, 'first language': 3.2, 'trying': 3.6, 'removed': 3.5, 'jersey': 3.7, 'premier': 3.8, 'con': 3.5, 'charter': 3.8, 'marvel': 3.2, 'grounds': 4.1, 'testament': 3.5, 'coupled': 3.6, 'violet': 3.4, 'stoke': 2.9, 'mark-up': 3.2}
 def z(w):
     h = w.split('/')[0]
     if h in FIX: return FIX[h]
