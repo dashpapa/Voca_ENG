@@ -75,13 +75,17 @@ const toggle=i=>{const c=base(i);if(!c.k&&c.ivl>=21)put(i,{...c,ivl:0,due:day()}
 let view='sheet',sh=0,test='',queue=[],one=-1,open=false,from='sheet';
 {let f=false;try{f=localStorage.getItem('voca-order')==='f'}catch{}order(f)}
 const NC=navigator.audioSession;try{if(NC)NC.type='playback'}catch{}
-let ac=null,src=null,auto=false;const bufs=new Map();try{auto=localStorage.getItem(KEY+'-auto')==='1'}catch{}
+let ac=null,src=null,auto=false;const bufs=new Map();
+// 자동 재생은 모든 레벨에 공통이다. 예전에는 레벨마다 따로 저장했으므로, 공통 값이 없으면 어느 레벨에서든 켰는지 본다.
+try{const v=localStorage.getItem('voca-auto');auto=v?v==='1':LEVELS.some(l=>localStorage.getItem(l+'-vocab-v1-auto')==='1')}catch{}
 const ctx=()=>ac||(ac=new(window.AudioContext||window.webkitAudioContext)());
+// 아이폰은 화면을 누르는 순간에만 소리를 켤 수 있고, 잠금이나 전화 뒤에는 꺼진다. 누를 때마다 꺼져 있으면 다시 켠다.
+for(const t of['pointerup','touchend','click','keydown'])addEventListener(t,()=>{const c=ctx();if(c.state!=='running')c.resume().catch(()=>{})},{capture:true,passive:true});
 const load=g=>{if(!bufs.has(g)){if(bufs.size>5)bufs.delete(bufs.keys().next().value);const q=fetch(`${AUD}g${g+1}.mp3`).then(x=>{if(!x.ok)throw 0;return x.arrayBuffer()}).then(b=>ctx().decodeAudioData(b));q.catch(()=>bufs.delete(g));bufs.set(g,q)}return bufs.get(g)};
 // 지금 단어와 다음 단어의 음성을 미리 받는다. 자주 쓰는 순에서는 단어마다 음성 파일이 다르다.
 const ahead=(...a)=>a.forEach(i=>{if(WORDS[i]?.[6])load(Math.floor(i/10)).catch(()=>{})});
 let turn=0;async function play(i,k){const my=++turn;window.speechSynthesis?.cancel();try{src?.stop()}catch{}src=null;
- try{const o=WORDS[i][6];if(!o)throw 0;const c=ctx();c.resume();const b=await load(Math.floor(i/10));if(my!==turn)return;const s=c.createBufferSource();s.buffer=b;s.connect(c.destination);const a=Math.max(0,o[k*2]-.1);s.start(0,a,o[k*2+1]-a+.15);src=s}
+ try{const o=WORDS[i][6];if(!o)throw 0;const c=ctx();c.resume().catch(()=>{});const b=await load(Math.floor(i/10));if(my!==turn)return;const s=c.createBufferSource();s.buffer=b;s.connect(c.destination);const a=Math.max(0,o[k*2]-.1);s.start(0,a,o[k*2+1]-a+.15);src=s}
  catch{if(my===turn)say(k?WORDS[i][2]:WORDS[i][0].split(' / ')[0])}}
 function say(t){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)}
 function build(){const t=day(),all=O,nw=all.filter(i=>get(i)?.f===t).length;queue=[...all.filter(i=>{const c=get(i);return c&&c.due&&c.due<=t&&!c.k}),...all.filter(i=>!get(i)?.due&&!known(i)).slice(0,Math.max(0,PER-nw))];open=false}
@@ -106,7 +110,7 @@ function card(){const i=one>=0?one:queue[0];
  app.innerHTML=`<div class="mid row" style="padding-top:14px">${one>=0?`<button id="bk">${from==='scrap'?'스크랩으로':'단어표로'}</button>`:''}<span class="mut">${one>=0?`${P[i]+1}번 · ${Math.floor(P[i]/100)+1}장`:`오늘 남은 카드 ${queue.length}개 · ${c?.due?'복습':'새 단어'}`}</span></div>
  <article class="card"><p class="hw${w[0].length>20?' lw':''}" lang="en">${esc(w[0])}</p><p class="pn"><span lang="en-fonipa">${w[4]?`[${esc(w[4])}]`:''}</span><span>${esc(w[5])}</span></p>${open?`<div class="mean">${tag(w[1])}</div><p class="ex" lang="en">${ex}</p><p class="mut" style="margin:0;font-size:16px">${esc(w[3])}</p>`:''}<div class="row"><button id="s1">단어 듣기</button>${open?'<button id="s2">예문 듣기</button>':''}<button id="au" aria-pressed="${auto}">자동 재생 ${auto?'켬':'끔'}</button><a class="mut" target="_blank" rel="noopener" href="https://en.dict.naver.com/#/search?query=${encodeURIComponent(w[0].split(' / ')[0])}">네이버 사전</a></div></article>
  ${one>=0?`<div class="act"><button id="pv" ${P[i]?'':'disabled'}>이전</button><button id="kn" aria-pressed="${known(i)}">${known(i)?'외움 표시됨':'외움 표시'}</button><button id="nx" ${P[i]<N-1?'':'disabled'}>다음</button></div>`:open?`<div class="act">${['모름','알겠음','쉬움'].map((n,g)=>`<button data-g="${g}" class="${g===1?'p':''}">${n}<small>${g?next(i,g).ivl+'일 뒤':'곧 다시'}</small></button>`).join('')}</div>`:'<div class="mid"><button id="sw" class="p" style="width:100%">뜻과 예문 보기</button></div>'}`;
- $('#s1').onclick=()=>play(i,0);if(open)$('#s2').onclick=()=>play(i,1);$('#au').onclick=()=>{auto=!auto;try{localStorage.setItem(KEY+'-auto',auto?'1':'0')}catch{}draw();if(auto)play(i,0)};ahead(i,one>=0?O[P[one]+1]:queue[1]);
+ $('#s1').onclick=()=>play(i,0);if(open)$('#s2').onclick=()=>play(i,1);$('#au').onclick=()=>{auto=!auto;try{localStorage.setItem('voca-auto',auto?'1':'0')}catch{}draw();if(auto)play(i,0)};ahead(i,one>=0?O[P[one]+1]:queue[1]);
  if(one>=0){$('#bk').onclick=()=>{sh=Math.floor(P[one]/100);const k=one;one=-1;view=from;draw();$(`[data-k="${k}"]`)?.scrollIntoView({block:'center'})};$('#pv').onclick=()=>{one=O[P[one]-1];draw();if(auto)play(one,0)};$('#nx').onclick=()=>{one=O[P[one]+1];draw();if(auto)play(one,0)};$('#kn').onclick=()=>{toggle(i);draw()}}
  else if(open)app.querySelectorAll('[data-g]').forEach(x=>x.onclick=()=>grade(+x.dataset.g));else $('#sw').onclick=()=>{open=true;draw()}}
 function prog(){const k=WORDS.filter((_,i)=>known(i)).length,s=WORDS.filter((_,i)=>get(i)?.due&&!known(i)).length;
